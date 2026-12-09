@@ -1,5 +1,5 @@
 import { mustGet } from "../../utils/utils";
-import { calculateLineTotal, calculateSubtotal, formatPrice } from "../billing-service";
+import { calculateLineTotal, calculateSubtotal, calculateTotalQuantity, formatPrice } from "../billing-service";
 import { cartStore } from "../cart-store";
 import type { CartItem } from "../types/cart";
 
@@ -10,8 +10,7 @@ const subtotalElement = mustGet<HTMLSpanElement>("#subtotal");
 export function renderCart(items: CartItem[]): void {
     cartItems.replaceChildren();
 
-    const totalQuantity = items.reduce((total, item) => total + item.quantity, 0);
-    cartCount.textContent = String(totalQuantity);
+    cartCount.textContent = String(calculateTotalQuantity(items));
 
     subtotalElement.textContent = formatPrice(calculateSubtotal(items));
 

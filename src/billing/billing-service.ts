@@ -9,6 +9,10 @@ export function calculateSubtotal(items: CartItem[]): Decimal {
     return items.reduce((total, item) => total.plus(calculateLineTotal(item)), new Decimal(0));
 }
 
+export function calculateTotalQuantity(items: CartItem[]): number {
+    return items.reduce((total, item) => total + item.quantity, 0);
+}
+
 export function formatPrice(price: Decimal | string): string {
     return `Rs. ${new Decimal(price).toFixed(2)}`;
 }

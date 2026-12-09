@@ -20,7 +20,10 @@ pub enum AppErrors {
     #[allow(dead_code)]
     FailedToHashTheText(String),
     #[allow(dead_code)]
-    FailedToUpdateDatabase(String)
+    FailedToUpdateDatabase(String),
+    EmptyOrder,
+    InvalidQuantity,
+    ItemNotFound,
 }
 
 impl serde::Serialize for AppErrors {
@@ -34,6 +37,9 @@ impl serde::Serialize for AppErrors {
             AppErrors::NotAllowed => "You don't have permission to do this",
             AppErrors::FailedToHashTheText(_) => "Failed to get the password",
             AppErrors::FailedToUpdateDatabase(_) => "Failed to update data due to an error",
+            AppErrors::EmptyOrder => "The order has no items",
+            AppErrors::InvalidQuantity => "Item quantity must be between 1 and 999",
+            AppErrors::ItemNotFound => "An item in this order is no longer on the menu",
         };
         
         serializer.serialize_str(msg)

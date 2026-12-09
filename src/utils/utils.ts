@@ -11,3 +11,13 @@ export function mustGet<T extends Element>(selector: string): T {
 	if (!element) throw new Error(`'${selector}' is not found`);
 	return element;
 }
+
+/**
+ * Turns anything thrown (or rejected by a Tauri command) into a message safe to show the user.
+ * Tauri commands in this app reject with a plain string.
+ */
+export function getErrorMessage(error: unknown): string {
+	if (typeof error === "string" && error) return error;
+	if (error instanceof Error && error.message) return error.message;
+	return "Something went wrong. Please try again.";
+}

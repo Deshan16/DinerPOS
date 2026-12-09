@@ -35,7 +35,8 @@ pub fn run() {
         })
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
-            billing::get_items,
+            billing::items::get_items,
+            billing::checkout::checkout,
             add_user::add_user,
             add_user::get_all_users,
             auth::login,

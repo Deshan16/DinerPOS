@@ -74,6 +74,39 @@ body {
     font-size: 13px;
 }
 
+/* Nav drawer button */
+
+.menu-header-main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.nav_drawer button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 24px;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.nav_drawer button:hover {
+    background: var(--accent-muted);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.nav_drawer button:active {
+    transform: scale(0.97);
+}
+
 .menu-header input {
     width: min(100%, 300px);
     height: 46px;
@@ -377,6 +410,33 @@ body {
     letter-spacing: -0.5px;
 }
 
+.checkout-message {
+    margin-bottom: var(--space-4);
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.checkout-message--success {
+    color: var(--accent);
+    background: var(--accent-muted);
+    border-color: rgba(55, 214, 122, 0.3);
+}
+
+.checkout-message--error {
+    color: var(--danger);
+    background: rgba(255, 100, 100, 0.1);
+    border-color: rgba(255, 100, 100, 0.3);
+}
+
+/* While an order is being saved, block clicks anywhere on the billing page */
+body.is-checking-out .billing-container {
+    pointer-events: none;
+}
+
 .checkout-button {
     width: 100%;
     min-height: 49px;
@@ -408,6 +468,10 @@ body {
     border-color: #303a33;
     color: var(--text-muted);
     cursor: not-allowed;
+}
+
+.checkout-button[aria-busy] {
+    cursor: progress;
 }
 
 /* ---------- Responsive ---------- */

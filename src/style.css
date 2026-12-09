@@ -1,0 +1,114 @@
+/* =====================================================
+   MAIN - shared design tokens, reset & base
+   Link this on EVERY page, before the page-specific CSS.
+===================================================== */
+
+:root {
+    /* Backgrounds */
+    --bg-primary: #101312;
+    --bg-secondary: #171c19;
+    --bg-panel: #191f1b;
+    --bg-card: #1b211e;
+    --bg-card-hover: #222a25;
+    --bg-input: #1a201d;
+    --bg-elevated: #252d28;
+
+    /* Accent */
+    --accent: #37d67a;
+    --accent-hover: #4be88d;
+    --accent-muted: rgba(55, 214, 122, 0.12);
+    --accent-subtle: rgba(55, 214, 122, 0.06);
+
+    /* Text */
+    --text-primary: #f3f7f4;
+    --text-secondary: #a0aaa3;
+    --text-muted: #6d7971;
+    --text-dark: #102318;
+
+    /* Borders */
+    --border: #2b342e;
+    --border-hover: #3a4940;
+    --border-active: rgba(55, 214, 122, 0.55);
+
+    /* Status */
+    --success: #37d67a;
+    --danger: #ff6464;
+    --warning: #f5bd59;
+
+    /* Shadows */
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.18);
+    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.32);
+    --shadow-panel: -10px 0 35px rgba(0, 0, 0, 0.12);
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+
+    /* Misc */
+    --transition: 180ms ease;
+    --font-family: Inter, "Segoe UI", sans-serif;
+}
+
+/* Reset & base */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 320px;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--accent-muted);
+    color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

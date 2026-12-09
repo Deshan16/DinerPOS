@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <main class="billing-container">
+
+        <section class="menu-section">
+            <header class="menu-header">
+                <div>
+                    <h1>Menu</h1>
+                    <p>Select food items and portions</p>
+                </div>
+
+                <input type="search" id="searchInput" placeholder="Search food...">
+            </header>
+
+            <div id="foodGrid" class="food-grid"></div>
+        </section>
+
+        <aside class="cart-section">
+            <header class="cart-header">
+                <h2>Current Order</h2>
+                <span id="cartCount">0</span>
+            </header>
+
+            <div id="cartItems" class="cart-items"></div>
+
+            <footer class="cart-footer">
+                <div class="subtotal-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">Rs. 0.00</strong>
+                </div>
+
+                <button id="checkoutButton" class="checkout-button" disabled>
+                    Checkout
+                </button>
+            </footer>
+        </aside>
+
+    </main>
+
+    <script type="module" src="./billing-main.ts"></script>
+</body>
+</html>

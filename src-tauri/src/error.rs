@@ -25,6 +25,7 @@ pub enum AppErrors {
     InvalidQuantity,
     ItemNotFound,
     InvalidDiscount,
+    InvalidInput(String),
 }
 
 impl serde::Serialize for AppErrors {
@@ -42,6 +43,7 @@ impl serde::Serialize for AppErrors {
             AppErrors::InvalidQuantity => "Item quantity must be between 1 and 999",
             AppErrors::ItemNotFound => "An item in this order is no longer on the menu",
             AppErrors::InvalidDiscount => "The discount is not valid for this order",
+            AppErrors::InvalidInput(message) => &format!("Invalid input {}", message),
         };
         
         serializer.serialize_str(msg)

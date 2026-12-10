@@ -25,7 +25,7 @@ export interface CurrentUser {
  * @returns A promise resolving to the active {@link CurrentUser}, or `null` if no user is signed in.
  */
 export function getCurrentUser(): Promise<CurrentUser | null> {
-	return invoke<CurrentUser>("get_current_user");
+	return invoke<CurrentUser | null>("get_current_user");
 }
 
 /**

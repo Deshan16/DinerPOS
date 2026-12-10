@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS Item (
     item_id INTEGER PRIMARY KEY,
     item_name TEXT NOT NULL,
-    category TEXT NOT NULL
+    category TEXT NOT NULL,
+    image TEXT
 );
 
 CREATE TABLE IF NOT EXISTS Item_Variant (
@@ -29,7 +30,7 @@ CREATE TABLE IF NOT EXISTS Order_Details (
     FOREIGN KEY (variant_id) REFERENCES Item_Variant(variant_id)
 );
 
-CREATE TABLE IF NOT EXISTS User (
+CREATE TABLE IF NOT EXISTS Users (
     user_id INT PRIMARY KEY,
     username TEXT NOT NULL,
     password_hash TEXT NOT NULL,

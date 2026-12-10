@@ -6,7 +6,7 @@
 
 
 import { invoke } from "@tauri-apps/api/core";
-import { CurrentUser, isAdmin, requireUser } from "../auth";
+import { CurrentUser, isAdmin, requireUser } from "../utils/auth";
 import { mustGet } from "../utils/utils";
 
 

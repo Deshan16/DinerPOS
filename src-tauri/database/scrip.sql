@@ -39,6 +39,17 @@ CREATE TABLE IF NOT EXISTS Users (
     role TEXT NOT NULL CHECK (role IN ('admin', 'cashier'))
 );
 
+DROP TABLE Expens;
+
+CREATE TABLE IF NOT EXISTS Expens (
+    exp_id  INT PRIMARY KEY,
+    name TEXT NOT NULL,
+    price TEXT NOT NULL,
+    exp_time TEXT NOT NULL,
+    exp_date TEXT NOT NULL,
+    note TEXT
+);
+
 -- ALTER TABLE Item ADD image TEXT;
 
 SELECT i.item_id, i.item_name, i.category, i.image, v.variant_id, v.variant, v.price

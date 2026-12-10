@@ -1,5 +1,5 @@
 import { getErrorMessage, mustGet } from "../../utils/utils";
-import { getCurrentUser, logout } from "../../utils/session";
+import { getCurrentUser, logout } from "../../utils/auth";
 import { closeOtherWindows, openWindow } from "../../utils/windows";
 import { createPopup } from "./popup";
 

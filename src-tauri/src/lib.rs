@@ -8,6 +8,7 @@ mod error;
 mod session;
 mod auth;
 mod add_user;
+mod expense;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -27,7 +28,7 @@ pub fn run() {
                     .connect_with(options)
                     .await?;
                 // Applies any migration in `migrations/` that this database has not run yet.
-                sqlx::migrate!("./migrations").run(&pool).await?;
+                // sqlx::migrate!("./migrations").run(&pool).await?;
                 Ok::<_, Box<dyn std::error::Error>>(pool)
             })?;
             
@@ -43,7 +44,10 @@ pub fn run() {
             add_user::get_all_users,
             auth::login,
             auth::logout,
-            session::get_current_user
+            session::get_current_user,
+            expense::add_expense,
+            expense::list_expenses,
+            expense::delete_expense
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

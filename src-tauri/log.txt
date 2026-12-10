@@ -7,3 +7,9 @@ FailedToGetDataFromDatabase("error returned from database: (code: 1) no such col
 ========================[2026-12-10::13:21:12.371099927]========================
 FailedToGetDataFromDatabase("error returned from database: (code: 1) no such column: exp_id")
 ==========================================================================================
+========================[2026-12-10::19:12:31.320943386]========================
+FailedToGetDataFromDatabase("pool timed out while waiting for an open connection")
+==========================================================================================
+========================[2026-12-10::19:12:32.269356114]========================
+FailedToGetDataFromDatabase("pool timed out while waiting for an open connection")
+==========================================================================================

@@ -9,6 +9,7 @@ mod session;
 mod auth;
 mod add_user;
 mod expense;
+mod sales;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -20,11 +21,13 @@ pub fn run() {
             let options = SqliteConnectOptions::new()
                 .filename(&db_path)
                 .create_if_missing(false)
+                .busy_timeout(std::time::Duration::from_secs(5))
                 .foreign_keys(true);
             
             let pool = tauri::async_runtime::block_on(async {
                 let pool = SqlitePoolOptions::new()
-                    .max_connections(1)
+                    .max_connections(5)
+                    .acquire_timeout(std::time::Duration::from_secs(10))
                     .connect_with(options)
                     .await?;
                 // Applies any migration in `migrations/` that this database has not run yet.
@@ -47,7 +50,8 @@ pub fn run() {
             session::get_current_user,
             expense::add_expense,
             expense::list_expenses,
-            expense::delete_expense
+            expense::delete_expense,
+            sales::get_sales_summary,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

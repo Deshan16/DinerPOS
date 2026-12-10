@@ -31,7 +31,10 @@ export default defineConfig(() => ({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
-        billing: resolve(__dirname, "src/billing/page.html")
+        billing: resolve(__dirname, "src/billing/page.html"),
+        add_user: resolve(__dirname, "src/add_user/page.html"),
+        expense: resolve(__dirname, "src/expense/page.html"),
+        seles: resolve(__dirname, "src/sales/page.html")
       }
     }
   }

@@ -15,11 +15,13 @@ CREATE TABLE IF NOT EXISTS Item_Variant (
 
 CREATE TABLE IF NOT EXISTS Orders (
     order_id INTEGER PRIMARY KEY,
+    payment_method TEXT NOT NULL,
     date TEXT NOT NULL,
     time TEXT NOT NULL,
     total TEXT NOT NULL,
     discount TEXT NOT NULL
 );
+
 
 CREATE TABLE IF NOT EXISTS Order_Details (
     detail_id INTEGER PRIMARY KEY,

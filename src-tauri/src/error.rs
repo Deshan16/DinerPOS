@@ -24,6 +24,7 @@ pub enum AppErrors {
     EmptyOrder,
     InvalidQuantity,
     ItemNotFound,
+    InvalidDiscount,
 }
 
 impl serde::Serialize for AppErrors {
@@ -40,6 +41,7 @@ impl serde::Serialize for AppErrors {
             AppErrors::EmptyOrder => "The order has no items",
             AppErrors::InvalidQuantity => "Item quantity must be between 1 and 999",
             AppErrors::ItemNotFound => "An item in this order is no longer on the menu",
+            AppErrors::InvalidDiscount => "The discount is not valid for this order",
         };
         
         serializer.serialize_str(msg)

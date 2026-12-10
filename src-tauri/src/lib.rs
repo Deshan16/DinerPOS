@@ -26,6 +26,8 @@ pub fn run() {
                     .max_connections(1)
                     .connect_with(options)
                     .await?;
+                // Applies any migration in `migrations/` that this database has not run yet.
+                sqlx::migrate!("./migrations").run(&pool).await?;
                 Ok::<_, Box<dyn std::error::Error>>(pool)
             })?;
             

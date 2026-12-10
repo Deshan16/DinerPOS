@@ -83,6 +83,11 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Keep the `hidden` attribute working even when a class sets `display` */
+[hidden] {
+    display: none !important;
+}
+
 button,
 input {
     font: inherit;

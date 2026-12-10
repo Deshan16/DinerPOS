@@ -1,17 +1,18 @@
-import { getErrorMessage, mustGet } from "../utils/utils";
-import { formatPrice } from "./billing-service";
+import { mustGet } from "../utils/utils";
+import { formatOrderSummary } from "./billing-service";
 import { cartStore } from "./cart-store";
 import { getItems } from "./item-service";
 import { placeOrder } from "./order-service";
+import type { CheckoutSubmission } from "./types/order";
 import { setupCartView } from "./ui/cart-view";
-import { setCheckoutBusy, setupCheckoutView, showCheckoutMessage } from "./ui/checkout-view";
+import { openCheckoutDialog, setupCheckoutDialog } from "./ui/checkout-dialog";
+import { setupCheckoutView, showCheckoutMessage } from "./ui/checkout-view";
 import { renderMenu } from "./ui/menu-view";
 
 
 const searchInput = mustGet<HTMLInputElement>("#searchInput");
 
 let searchRequest = 0;
-let checkoutInProgress = false;
 
 async function loadItems(text: string = ""): Promise<void> {
     const currentRequest = ++searchRequest;
@@ -27,27 +28,12 @@ async function loadItems(text: string = ""): Promise<void> {
     }
 }
 
-async function handleCheckout(): Promise<void> {
-    if (checkoutInProgress) return;
+/** Saves the order. If this throws, the dialog shows the error and the cart is kept. */
+async function handleCheckout(submission: CheckoutSubmission): Promise<void> {
+    const receipt = await placeOrder(cartStore.getItems(), submission);
 
-    const items = cartStore.getItems();
-    if (items.length === 0) return;
-
-    checkoutInProgress = true;
-    setCheckoutBusy(true);
-
-    try {
-        const receipt = await placeOrder(items);
-
-        cartStore.clear();
-        showCheckoutMessage(`Order #${receipt.order_id} placed - ${formatPrice(receipt.total)}`, "success");
-    } catch (error) {
-        console.error("Checkout failed:", error);
-        showCheckoutMessage(getErrorMessage(error), "error");
-    } finally {
-        checkoutInProgress = false;
-        setCheckoutBusy(false);
-    }
+    cartStore.clear();
+    showCheckoutMessage(formatOrderSummary(receipt, submission.change), "success");
 }
 
 function setupSearch(): void {
@@ -58,7 +44,8 @@ function setupSearch(): void {
 
 function initializeBilling(): void {
     setupCartView();
-    setupCheckoutView(handleCheckout);
+    setupCheckoutDialog(handleCheckout);
+    setupCheckoutView(openCheckoutDialog);
     setupSearch();
     loadItems();
 }

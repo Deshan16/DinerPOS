@@ -53,6 +53,76 @@
 
     </main>
 
+    <div class="overlay" id="overlay" hidden></div>
+
+    <section class="checkout-dialog" id="checkoutDialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+        <header class="dialog-header">
+            <h2 id="checkoutTitle">Checkout</h2>
+            <button type="button" class="dialog-close" id="checkoutClose" aria-label="Close checkout">✕</button>
+        </header>
+
+        <div class="dialog-body">
+            <div class="summary-row">
+                <span>Items</span>
+                <span id="checkoutItems">0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="checkoutSubtotal">Rs. 0.00</span>
+            </div>
+
+            <label class="field">
+                <span>Payment method</span>
+                <select id="paymentMethod">
+                    <option value="cash">Cash</option>
+                    <option value="card">Card</option>
+                    <option value="qr">QR Payment</option>
+                </select>
+            </label>
+
+            <label class="field">
+                <span>Amount paid</span>
+                <input type="text" id="amountPaid" inputmode="decimal" autocomplete="off" placeholder="0.00">
+            </label>
+
+            <label class="check-row">
+                <input type="checkbox" id="discountToggle">
+                <span>Add discount</span>
+            </label>
+
+            <div class="discount-row" id="discountRow" hidden>
+                <select id="discountType" aria-label="Discount type">
+                    <option value="amount">Rs.</option>
+                    <option value="percent">%</option>
+                </select>
+                <input type="text" id="discountValue" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Discount value">
+            </div>
+
+            <div class="summary-row" id="discountSummaryRow" hidden>
+                <span>Discount</span>
+                <span id="checkoutDiscount">- Rs. 0.00</span>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span id="checkoutTotal">Rs. 0.00</span>
+            </div>
+
+            <div class="summary-row" id="changeRow">
+                <span>Change</span>
+                <span id="changeAmount">Rs. 0.00</span>
+            </div>
+
+            <p class="checkout-message checkout-message--error" id="checkoutError" role="alert" hidden></p>
+        </div>
+
+        <footer class="dialog-footer">
+            <button type="button" class="dialog-button" id="checkoutBack">Back</button>
+            <button type="button" class="dialog-button dialog-button--primary" id="checkoutComplete" disabled>Complete order</button>
+        </footer>
+    </section>
+
     <script type="module" src="./billing-main.ts"></script>
 </body>
 </html>

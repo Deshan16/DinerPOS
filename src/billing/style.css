@@ -432,11 +432,6 @@ body {
     border-color: rgba(255, 100, 100, 0.3);
 }
 
-/* While an order is being saved, block clicks anywhere on the billing page */
-body.is-checking-out .billing-container {
-    pointer-events: none;
-}
-
 .checkout-button {
     width: 100%;
     min-height: 49px;
@@ -470,9 +465,241 @@ body.is-checking-out .billing-container {
     cursor: not-allowed;
 }
 
-.checkout-button[aria-busy] {
+/* =====================================================
+   CHECKOUT DIALOG
+===================================================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(6, 10, 8, 0.68);
+    backdrop-filter: blur(2px);
+}
+
+.checkout-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    transform: translate(-50%, -50%);
+    background: var(--bg-card);
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dialog-header h2 {
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+.dialog-close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.dialog-close:hover:not(:disabled) {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+.dialog-close:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: 20px 24px;
+    overflow-y: auto;
+}
+
+/* Form fields */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field > span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.discount-row input,
+.discount-row select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    color-scheme: dark;
+    transition: var(--transition);
+}
+
+.field input:focus,
+.field select:focus,
+.discount-row input:focus,
+.discount-row select:focus {
+    border-color: var(--border-active);
+    box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.field input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.check-row input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+}
+
+.discount-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+}
+
+/* Summary rows */
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.summary-row span:last-child {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-row .is-error {
+    color: var(--danger);
+}
+
+.summary-total {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.summary-total span:last-child {
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.dialog-body .checkout-message {
+    margin-bottom: 0;
+}
+
+/* Footer buttons */
+
+.dialog-footer {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-3);
+    padding: 18px 24px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.dialog-button {
+    min-height: 48px;
+    padding: 12px 16px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.dialog-button:not(:disabled):hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+}
+
+.dialog-button:not(:disabled):active {
+    transform: scale(0.985);
+}
+
+.dialog-button--primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-dark);
+    font-weight: 800;
+}
+
+.dialog-button--primary:not(:disabled):hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+.dialog-button:disabled {
+    background: #303a33;
+    border-color: #303a33;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.dialog-button[aria-busy] {
     cursor: progress;
 }
+
 
 /* ---------- Responsive ---------- */
 
@@ -562,4 +789,9 @@ body.is-checking-out .billing-container {
         border-top: 1px solid var(--border);
         border-left: none;
     }
+}
+
+.check-row:has(input:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
 }

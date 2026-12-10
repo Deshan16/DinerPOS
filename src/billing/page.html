@@ -54,6 +54,20 @@
     </main>
 
     <div class="overlay" id="overlay" hidden></div>
+    <nav class="drawer" id="drawer" aria-label="Main menu" hidden>
+    <div class="drawer-header">
+        <span>Menu</span>
+        <button type="button" class="dialog-close" id="drawerClose" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="drawer-items">
+        <button type="button" class="drawer-item" data-label="add_user" data-url="src/add_user/page.html" data-title="Add Users" data-admin-only>Add user</button>
+    </div>
+
+    <div class="drawer-footer">
+        <button type="button" class="drawer-logout" id="logoutButton">Logout</button>
+    </div>
+</nav>
 
     <section class="checkout-dialog" id="checkoutDialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
         <header class="dialog-header">

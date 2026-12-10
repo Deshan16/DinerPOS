@@ -1,0 +1,402 @@
+/* =====================================================
+   USERS PAGE - src/user/style.css
+   Needs ../style.css (design tokens, reset) loaded first.
+===================================================== */
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ---------- Top bar ---------- */
+
+.top_bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-4);
+    height: 64px;
+    padding: 0 28px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.top_bar .title span {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.top_bar .title span::after {
+    content: ".";
+    color: var(--accent);
+}
+
+/* ---------- Page layout: form on the left, list on the right ---------- */
+
+.users_page {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: var(--space-6);
+    min-height: 0;
+    padding: var(--space-6) 28px;
+}
+
+.user_form,
+.users_list {
+    min-height: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.panel_title {
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+/* ---------- Add user form ---------- */
+
+.user_form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field > span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    color-scheme: dark;
+    transition: var(--transition);
+}
+
+.field input:hover,
+.field select:hover {
+    border-color: var(--border-hover);
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--border-active);
+    box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+/* Error state: use either `aria-invalid="true"` on the input or an `invalid` class on the label */
+.field input[aria-invalid="true"],
+.field.invalid input {
+    border-color: var(--danger);
+}
+
+.field input[aria-invalid="true"]:focus,
+.field.invalid input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 100, 100, 0.15);
+}
+
+.field_error {
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Password box with the Show button inside it */
+
+.password_wrap {
+    position: relative;
+}
+
+.password_wrap input {
+    padding-right: 72px;
+}
+
+.toggle_password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    height: 32px;
+    padding: 0 12px;
+    transform: translateY(-50%);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.toggle_password:hover,
+.toggle_password[aria-pressed="true"] {
+    background: var(--accent-muted);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Live rules checklist: the script adds `ok` to a rule when it is met */
+
+.rules {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    list-style: none;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.rules li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+    transition: color var(--transition);
+}
+
+.rules li::before {
+    content: "○";
+    flex-shrink: 0;
+    font-size: 11px;
+}
+
+.rules li.ok {
+    color: var(--accent);
+}
+
+.rules li.ok::before {
+    content: "✓";
+    font-weight: 800;
+}
+
+/* Result message under the rules */
+
+.form_msg {
+    padding: 10px 13px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.form_msg.ok,
+.form_msg.success {
+    background: var(--accent-muted);
+    border-color: rgba(55, 214, 122, 0.3);
+    color: var(--accent);
+}
+
+.form_msg.error {
+    background: rgba(255, 100, 100, 0.1);
+    border-color: rgba(255, 100, 100, 0.3);
+    color: var(--danger);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    min-height: 46px;
+    padding: 12px 18px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.btn:not(:disabled):hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+}
+
+.btn:not(:disabled):active {
+    transform: scale(0.985);
+}
+
+.btn:disabled {
+    background: #303a33;
+    border-color: #303a33;
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.btn_primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-dark);
+    font-weight: 800;
+}
+
+.btn_primary:not(:disabled):hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* ---------- Existing users ---------- */
+
+.users_list {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.list_head {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.count_badge {
+    display: grid;
+    place-items: center;
+    min-width: 29px;
+    height: 29px;
+    padding: 0 8px;
+    background: var(--accent-muted);
+    border: 1px solid rgba(55, 214, 122, 0.2);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.table_box {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.table_box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table_box th {
+    position: sticky;
+    top: 0;
+    padding: 12px 22px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.table_box td {
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.table_box tbody tr {
+    transition: background var(--transition);
+}
+
+.table_box tbody tr:hover {
+    background: var(--bg-card-hover);
+}
+
+.table_box tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Role badge: pharmacist is neutral, admin is highlighted */
+
+.role_chip {
+    display: inline-block;
+    padding: 3px 11px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.role_chip.admin {
+    background: var(--accent-muted);
+    border-color: rgba(55, 214, 122, 0.25);
+    color: var(--accent);
+}
+
+.empty {
+    padding: 48px 22px;
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- Narrow windows: stack the panels and scroll the page ---------- */
+
+@media (max-width: 800px) {
+    body {
+        overflow: auto;
+    }
+
+    .users_page {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-4);
+    }
+
+    .user_form,
+    .users_list {
+        overflow: visible;
+    }
+
+    .top_bar {
+        padding: 0 var(--space-4);
+    }
+}

@@ -8,6 +8,7 @@ import { setupCartView } from "./ui/cart-view";
 import { openCheckoutDialog, setupCheckoutDialog } from "./ui/checkout-dialog";
 import { setupCheckoutView, showCheckoutMessage } from "./ui/checkout-view";
 import { renderMenu } from "./ui/menu-view";
+import { setupNavDrawer } from "./ui/nav-drawer";
 
 
 const searchInput = mustGet<HTMLInputElement>("#searchInput");
@@ -50,4 +51,5 @@ function initializeBilling(): void {
     loadItems();
 }
 
+setupNavDrawer();
 initializeBilling();

@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS Item_Variant (
 
 CREATE TABLE IF NOT EXISTS Orders (
     order_id INTEGER PRIMARY KEY,
-    payment_method TEXT NOT NULL,
+    payment_method TEXT NOT NULL DEFAULT 'cash' CHECK (payment_method IN ('cash', 'card', 'qr'))
     date TEXT NOT NULL,
     time TEXT NOT NULL,
     total TEXT NOT NULL,
@@ -32,7 +32,6 @@ CREATE TABLE IF NOT EXISTS Order_Details (
     FOREIGN KEY (variant_id) REFERENCES Item_Variant(variant_id)
 );
 
-DROP TABLE User;
 
 CREATE TABLE IF NOT EXISTS Users (
     user_id INT PRIMARY KEY,
@@ -41,7 +40,6 @@ CREATE TABLE IF NOT EXISTS Users (
     role TEXT NOT NULL CHECK (role IN ('admin', 'cashier'))
 );
 
-DROP TABLE Expens;
 
 CREATE TABLE IF NOT EXISTS Expens (
     exp_id  INT PRIMARY KEY,
@@ -51,11 +49,3 @@ CREATE TABLE IF NOT EXISTS Expens (
     exp_date TEXT NOT NULL,
     note TEXT
 );
-
--- ALTER TABLE Item ADD image TEXT;
-
-SELECT i.item_id, i.item_name, i.category, i.image, v.variant_id, v.variant, v.price
-FROM Item i
-LEFT JOIN Item_Variant v ON (v.item_id = i.item_id)
-WHERE i.item_name LIKE '%c%'
-ORDER BY i.item_id, v.variant_id;

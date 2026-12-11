@@ -340,13 +340,11 @@ pub async fn fetch_summary(pool: &SqlitePool, range: &str, date: NaiveDate) -> R
                     },
 
                     full_label: day.format("%a, %d %b %Y").to_string(),
-
-                    total: daily.get(&day)
-                        .copied()
-                        .unwrap_or(Decimal::ZERO),
+                    total: daily.get(&day).copied().unwrap_or(Decimal::ZERO),
                 });
 
-                day.checked_add_days(Days::new(1)).unwrap();
+                let Some(next) = day.checked_add_days(Days::new(1)) else { break; };
+                day = next;
             }
 
             result

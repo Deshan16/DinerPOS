@@ -61,11 +61,9 @@ const cashTotal = mustGet<HTMLElement>("#cashTotal");
 const cardTotal = mustGet<HTMLElement>("#cardTotal");
 const qrTotal = mustGet<HTMLElement>("#qrTotal");
 
-const paymentSegments =
-    document.querySelectorAll<HTMLElement>(".payment-segment");
+const paymentSegments = document.querySelectorAll<HTMLElement>(".payment-segment");
 
-const topProductsBody =
-    mustGet<HTMLTableSectionElement>("#topProductsBody");
+const topProductsBody = mustGet<HTMLTableSectionElement>("#topProductsBody");
 
 const emptyProducts = mustGet<HTMLElement>("#emptyProducts");
 
@@ -74,14 +72,9 @@ const summaryDiscounts = mustGet<HTMLElement>("#summaryDiscounts");
 const summaryExpenses = mustGet<HTMLElement>("#summaryExpenses");
 const cashInHand = mustGet<HTMLElement>("#cashInHand");
 
-const previousButton =
-    mustGet<HTMLButtonElement>("#previousPeriod");
+const previousButton = mustGet<HTMLButtonElement>("#previousPeriod");
 
-const nextButton =
-    mustGet<HTMLButtonElement>("#nextPeriod");
-
-const backButton =
-    mustGet<HTMLButtonElement>("#backButton");
+const nextButton = mustGet<HTMLButtonElement>("#nextPeriod");
 
 const periodButtons =
     document.querySelectorAll<HTMLButtonElement>(".period-button");
@@ -409,9 +402,6 @@ reportDate.addEventListener("change", () => {
     void loadDashboard();
 });
 
-backButton.addEventListener("click", () => {
-    window.location.href = "../billing/page.html";
-});
 
 // ---------- Initialization ----------
 
